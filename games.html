@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="section-title">Casino Games</h2>
+<section class="grid games">
+  <article class="card game-card">
+    <h3>🎰 Mega Slots</h3>
+    <p>3 matching symbols = 8x payout. Two symbols = half bet win.</p>
+    <form method="post" action="{{ url_for('slots') }}">
+      <input type="number" name="bet" min="1" placeholder="Bet amount" required />
+      <button type="submit">Spin Reels</button>
+    </form>
+  </article>
+
+  <article class="card game-card">
+    <h3>🎡 European Roulette</h3>
+    <p>Bet color (1x) and optional number pick for 35x jackpot.</p>
+    <form method="post" action="{{ url_for('roulette') }}">
+      <input type="number" name="bet" min="1" placeholder="Bet amount" required />
+      <select name="color">
+        <option value="red">Red</option>
+        <option value="black">Black</option>
+      </select>
+      <input type="number" name="number" min="0" max="36" placeholder="Lucky number (0-36)" value="0" />
+      <button type="submit">Spin Wheel</button>
+    </form>
+  </article>
+
+  <article class="card game-card">
+    <h3>🃏 Blackjack</h3>
+    <p>Auto dealer rules; blackjack (21) pays 1.5x.</p>
+    <form method="post" action="{{ url_for('blackjack') }}">
+      <input type="number" name="bet" min="1" placeholder="Bet amount" required />
+      <button type="submit">Deal Cards</button>
+    </form>
+  </article>
+
+  <article class="card game-card">
+    <h3>🎲 Dice Duel</h3>
+    <p>Pick high/low and beat the house roll.</p>
+    <form method="post" action="{{ url_for('dice') }}">
+      <input type="number" name="bet" min="1" placeholder="Bet amount" required />
+      <select name="pick">
+        <option value="high">High (4-6)</option>
+        <option value="low">Low (1-3)</option>
+      </select>
+      <button type="submit">Roll Dice</button>
+    </form>
+  </article>
+</section>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero card">
+  <div>
+    <h2>Online Casino Experience</h2>
+    <p>Slots, roulette, blackjack, dice, leaderboard, bonus rewards, and chip shop — all in one demo web app.</p>
+    <a href="{{ url_for('games') }}" class="btn">Play Games</a>
+  </div>
+  <div class="hero-graphic" aria-hidden="true">
+    <div class="reel">7️⃣ 7️⃣ 7️⃣</div>
+    <div class="wheel">🎡</div>
+  </div>
+</section>
+
+{% if result %}
+<section class="result {{ 'win' if result.payout > 0 else ('loss' if result.payout < 0 else 'push') }}">
+  <h3>Last Result · {{ result.game }}</h3>
+  <p>{{ result.message }}</p>
+</section>
+{% endif %}
+
+<section class="grid two">
+  <article class="card">
+    <h3>🎁 Daily Bonus</h3>
+    <p>Claim your free chips once per day.</p>
+    <form method="post" action="{{ url_for('claim_bonus') }}">
+      <button type="submit">Claim +$250</button>
+    </form>
+  </article>
+
+  <article class="card">
+    <h3>🪙 Chip Shop</h3>
+    <form method="post" action="{{ url_for('buy_chips') }}">
+      <select name="package">
+        <option value="small">Small Pack (+$500)</option>
+        <option value="medium">Medium Pack (+$1500)</option>
+        <option value="large">Large Pack (+$4000)</option>
+      </select>
+      <button type="submit">Buy Demo Chips</button>
+    </form>
+  </article>
+</section>
+
+<section class="grid two">
+  <article class="card">
+    <h3>🏆 Leaderboard</h3>
+    <ul class="leaderboard">
+      {% for player in leaderboard %}
+      <li><span>{{ player.name }}</span><strong>${{ player.profit }}</strong></li>
+      {% endfor %}
+    </ul>
+  </article>
+
+  <article class="card">
+    <h3>🧾 Recent Activity</h3>
+    {% if history %}
+    <ul class="history">
+      {% for row in history[:8] %}
+      <li>
+        <small>{{ row.time }}</small>
+        <span>{{ row.game }} · Bet ${{ row.bet }}</span>
+        <strong class="{{ 'up' if row.payout > 0 else ('down' if row.payout < 0 else 'flat') }}">{{ '+' if row.payout > 0 else '' }}${{ row.payout }}</strong>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p>No rounds played yet.</p>
+    {% endif %}
+  </article>
+</section>
+
+<form method="post" action="{{ url_for('reset_balance') }}" class="reset-form">
+  <button type="submit" class="secondary">Reset Wallet</button>
+</form>
+{% endblock %}
